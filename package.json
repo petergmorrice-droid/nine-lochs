@@ -1,0 +1,15 @@
+{
+  "name": "nine-lochs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two dads, one wee boat, nine Scottish lochs, 240 km.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test test/challenge.test.mjs test/store.test.mjs test/extras.test.mjs",
+    "test:browser": "node --test test/app.browser.mjs"
+  }
+}

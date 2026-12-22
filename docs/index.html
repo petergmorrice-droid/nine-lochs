@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Nine Lochs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#143743">
+<meta name="description" content="Two dads, one wee boat, nine Scottish lochs.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nine Lochs">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<main id="app" hidden>
+  <section class="scene" aria-label="Where the boat is">
+    <svg id="scene" role="img" aria-label="Two rowers in a wee boat"></svg>
+    <div id="confetti" aria-hidden="true"></div>
+    <div class="scene-top">
+      <p id="where"></p>
+      <button id="crewButton" type="button" class="ghost">Crew</button>
+    </div>
+    <div class="scene-title" id="sceneTitle">
+      <h1 id="lochName"></h1>
+      <p id="lochLine"></p>
+    </div>
+    <div id="found" class="party found" role="status" hidden>
+      <h2 id="foundTitle"></h2>
+      <p id="foundLine"></p>
+    </div>
+    <div id="party" class="party" hidden>
+      <h2 id="partyTitle" tabindex="-1"></h2>
+      <p id="partyLine"></p>
+      <button id="partyNext" type="button" class="primary"></button>
+    </div>
+  </section>
+
+  <div class="below">
+    <p id="problem" class="problem" role="status" hidden></p>
+
+    <form id="logForm" class="log" novalidate>
+      <fieldset class="kinds">
+        <legend class="unseen">What did you do?</legend>
+        <label><input type="radio" name="kind" value="row" checked><span>Rowed</span></label>
+        <label><input type="radio" name="kind" value="gym"><span>Other gym session</span></label>
+      </fieldset>
+
+      <div id="rowFields" class="row-fields">
+        <label class="distance">
+          <span class="unseen">Distance in kilometres</span>
+          <input id="distance" name="distance" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0" maxlength="7" aria-describedby="logHint">
+          <span class="unit" aria-hidden="true">km</span>
+        </label>
+        <div id="quick" class="quick" role="group" aria-label="Quick distances"></div>
+      </div>
+      <p id="gymFields" class="gym-fields" hidden></p>
+      <p id="logHint" class="hint" role="alert" hidden></p>
+
+      <div class="who-when">
+        <label><span class="unseen">Who</span><select id="logWho"></select></label>
+        <label><span class="unseen">When</span><input id="logDate" type="date"></label>
+      </div>
+      <button id="logButton" class="primary" type="submit">Log it</button>
+    </form>
+
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+    <section class="pace" aria-labelledby="paceTitle">
+      <h2 id="paceTitle"></h2>
+      <p id="paceLine"></p>
+      <div id="paceBar" class="bar" aria-hidden="true" hidden><i></i><b></b></div>
+      <p id="paceEnds" class="bar-ends" hidden><span></span><span></span></p>
+    </section>
+
+    <section class="journey" aria-labelledby="journeyTitle">
+      <h2 id="journeyTitle"></h2>
+      <p id="journeyLine"></p>
+      <p id="spotLine"></p>
+      <ol id="lochs" class="lochs"></ol>
+    </section>
+
+    <section class="recent" aria-labelledby="recentTitle">
+      <h2 id="recentTitle">In the logbook</h2>
+      <div id="activity"></div>
+      <button id="moreButton" type="button" class="ghost" hidden>Show the whole logbook</button>
+    </section>
+  </div>
+</main>
+
+<section id="gate" class="gate" hidden>
+  <div class="gate-inner">
+    <h1>Nine Lochs</h1>
+    <p>Two dads, one wee boat, 240 km.</p>
+    <form id="joinForm" novalidate>
+      <label for="invite">Paste your invite link</label>
+      <input id="invite" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…#log=…">
+      <p id="joinHint" class="hint" role="alert" hidden></p>
+      <button class="primary" type="submit">Climb aboard</button>
+    </form>
+    <details id="setup">
+      <summary>Setting it up for the first time?</summary>
+      <p>Only one of you needs to do this, and only once. You’ll get a link to send to the other.</p>
+      <form id="setupForm" novalidate>
+        <ol class="steps">
+          <li>
+            <h2>Make a home for the log</h2>
+            <p><a id="newRepo" target="_blank" rel="noopener">Create a private repo on GitHub</a>. Keep it <strong>Private</strong>, switch on <strong>Add README</strong>, and create it.</p>
+            <label for="setupRepo">Its name</label>
+            <input id="setupRepo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your-name/rowing-log">
+          </li>
+          <li>
+            <h2>Make a key for it</h2>
+            <p><a id="newKey" target="_blank" rel="noopener">Create a key on GitHub</a> with these settings:</p>
+            <ul>
+              <li>Expiration: any date after 30 April 2027</li>
+              <li>Repository access: <strong>Only select repositories</strong>, then pick the one you just made</li>
+              <li>Permissions: <strong>Contents</strong>, set to <strong>Read and write</strong></li>
+            </ul>
+            <label for="setupKey">Paste the key</label>
+            <input id="setupKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+          </li>
+        </ol>
+        <p id="setupHint" class="hint" role="alert" hidden></p>
+        <button class="primary" type="submit">Launch the boat</button>
+      </form>
+    </details>
+  </div>
+</section>
+
+<dialog id="crewDialog" aria-labelledby="crewTitle">
+  <form id="crewForm" novalidate>
+    <h2 id="crewTitle">Who’s in the boat?</h2>
+    <div class="pair">
+      <label>First dad<input id="nameA" type="text" maxlength="20" autocomplete="off" placeholder="Name"></label>
+      <label>Second dad<input id="nameB" type="text" maxlength="20" autocomplete="off" placeholder="Name"></label>
+    </div>
+    <label>The boat’s name<input id="boatName" type="text" maxlength="22" autocomplete="off"></label>
+    <fieldset id="meField" class="me">
+      <legend>This phone belongs to</legend>
+      <label><input type="radio" name="me" value="a"><span></span></label>
+      <label><input type="radio" name="me" value="b"><span></span></label>
+    </fieldset>
+    <p id="crewHint" class="hint" role="alert" hidden></p>
+    <button class="primary" type="submit">Save</button>
+  </form>
+  <div id="inviteBox" class="invite">
+    <h3>Get your crewmate aboard</h3>
+    <p>This link opens your log. Only send it to them.</p>
+    <button id="shareButton" type="button" class="plain">Send invite link</button>
+  </div>
+  <div class="rules">
+    <h3>How it works</h3>
+    <p>Row from 1 January to 30 April 2027. Every km either of you rows moves the same boat.</p>
+    <p>Any other gym session adds 1 km, up to 2 each a week, Monday to Sunday.</p>
+  </div>
+  <button type="button" class="close" data-close>Close</button>
+</dialog>
+
+<dialog id="meDialog" aria-labelledby="meTitle">
+  <h2 id="meTitle">Which one are you?</h2>
+  <div class="pick"><button type="button" class="plain" data-me="a"></button><button type="button" class="plain" data-me="b"></button></div>
+</dialog>
+
+<dialog id="lochDialog" aria-labelledby="lochTitle">
+  <h2 id="lochTitle"></h2>
+  <p id="lochFacts"></p>
+  <p id="lochCargo"></p>
+  <p id="lochNote" class="note"></p>
+  <ul id="lochFinds" class="finds"></ul>
+  <button type="button" class="close" data-close>Close</button>
+</dialog>
+
+<dialog id="editDialog" aria-labelledby="editTitle">
+  <form id="editForm" novalidate>
+    <h2 id="editTitle">Fix this entry</h2>
+    <label id="editKmField">Distance in km<input id="editKm" type="text" inputmode="decimal" autocomplete="off" maxlength="7"></label>
+    <div class="pair">
+      <label>Who<select id="editWho"></select></label>
+      <label>When<input id="editDate" type="date"></label>
+    </div>
+    <p id="editHint" class="hint" role="alert" hidden></p>
+    <button class="primary" type="submit">Save</button>
+    <button id="deleteButton" type="button" class="danger">Delete</button>
+  </form>
+  <button type="button" class="close" data-close>Close</button>
+</dialog>
+
+<noscript><p>Nine Lochs needs JavaScript switched on.</p></noscript>
+</body>
+</html>
