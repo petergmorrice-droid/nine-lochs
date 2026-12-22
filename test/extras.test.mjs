@@ -36,13 +36,13 @@ test('the boat stops once at each find', () => {
   assert.equal(nextFind(day, 10_900, 13_000), null);
 });
 
-test('practice only ever finds the rubber duck', () => {
-  assert.deepEqual([...seen([row('1', 60_000, '2026-12-28')], '2026-12-29').keys()], ['duck']);
+test('practice only ever finds the buoy', () => {
+  assert.deepEqual([...seen([row('1', 60_000, '2026-12-28')], '2026-12-29').keys()], ['buoy']);
   assert.equal(PRACTICE_FINDS.length, 1);
   assert.equal(seen([row('1', 60_000, '2026-12-28')], '2027-01-01').size, 0);
 });
 
-test('weather: varied, never stuck, and midges just the once', () => {
+test('weather: varied, and never stuck', () => {
   const count = {};
   let run = 0; let last;
   for (let d = '2027-01-01'; d <= '2027-04-30'; d = addDays(d, 1)) {
@@ -53,8 +53,7 @@ test('weather: varied, never stuck, and midges just the once', () => {
     assert.ok(run <= 2, `${w} for ${run} days at ${d}`);
     last = w;
   }
-  assert.equal(count.midges, 1);
-  for (const w of ['bright', 'dreich', 'showers', 'snow', 'mist', 'gale']) assert.ok(count[w] >= 10, `${w}: ${count[w]}`);
+  for (const w of ['bright', 'rain', 'showers', 'snow', 'mist', 'gale']) assert.ok(count[w] >= 10, `${w}: ${count[w]}`);
   assert.equal(weatherOn('2027-04-30', 'ness'), 'lights');
   assert.equal(weatherOn('2027-02-11'), weatherOn('2027-02-11'));
 });

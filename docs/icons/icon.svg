@@ -2,7 +2,7 @@
 <path fill="#f0a050" d="M0 0h120v120H0z"/><circle cx="84" cy="36" r="13" fill="#fff4cf"/>
 <path fill="#b8714f" d="M-4 76 22 42l12-15 9 12 9-3 40 40z"/><path fill="#fff" d="M25 38l9-11 9 12-6 0-4 5-3-5z"/>
 <path fill="#1f5478" d="M0 73h120v47H0z"/>
-<circle cx="47" cy="59" r="7.4" fill="#eab892"/><path fill="#23704f" d="M37 56q0-9 10-9t10 9q-10 3-20 0z"/><circle cx="47" cy="46.500" r="2.300" fill="#c8402f"/>
+<circle cx="47" cy="59" r="7.4" fill="#eab892"/><path fill="#2f7f78" d="M39.200 56q0-11 7.800-11t7.800 11z"/><path fill="#256760" d="M38.500 54h17v3.400h-17z"/>
 <circle cx="71" cy="57" r="7.400" fill="#f0c3a0"/><path fill="#5a3a24" d="M64 57q0 9 7 8 7 0 7-8-3 3-7 2-4 0-7-2z"/><path fill="#b8402f" d="M63 55q0-10 8-10t8 10z"/><path fill="#fff4d8" d="M62.500 53h17v3.400h-17z"/><circle cx="71" cy="44" r="3" fill="#fff4d8"/>
 <path fill="#2f5f9e" d="M39 78q0-13 8-13t8 13z"/><path fill="#e8b23a" d="M63 77q0-13 8-13t8 13z"/>
 <path fill="#c2483a" d="M18 72q42 8 84-5-4 17-14 23H32Q20 86 18 72z"/><path d="M17 71.500q43 8 86-5" fill="none" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/>

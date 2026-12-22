@@ -7,7 +7,7 @@ import { FakeGitHub } from './fake-github.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 export const access = { repo: 'someone/rowing-log', token: `github_pat_${'x'.repeat(40)}` };
 
-export async function world({ entries = [], crew = { a: 'Callum', b: 'Ross', boat: 'The Night Feed' }, port = 8123, ...github } = {}) {
+export async function world({ entries = [], crew = { a: 'Callum', b: 'Ross', boat: 'Second Wind' }, port = 8123, ...github } = {}) {
   const log = { version: 1, rev: 1, crew, entries: Object.fromEntries(entries.map((e, i) => {
     const id = `seed-${i}`;
     return [id, { id, metres: 0, createdAt: `${e.date}T07:00:00.${String(i).padStart(3, '0')}Z`, ...e }];

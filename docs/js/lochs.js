@@ -83,7 +83,7 @@ const sun = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fil
 /* ---------- mountains with their own shape ---------- */
 
 const BENS = {
-  // A'an: a wee pointed one
+  // A'an: a small pointed one
   aan: { body: [[-120, 0], [-80, 28], [-46, 50], [-26, 82], [-8, 104], [2, 108], [20, 84], [46, 60], [84, 30], [130, 0]],
     shade: [[2, 108], [20, 84], [46, 60], [84, 30], [130, 0], [30, 0], [18, 34], [24, 58], [8, 80]],
     snow: [[-26, 82], [-8, 104], [2, 108], [20, 84], [12, 88], [6, 78], [-4, 90], [-14, 76]],
@@ -224,7 +224,7 @@ export const ART = {
   katrine: {
     theme: { skyTop: '#a9c9d6', sky: '#f3dccb', water: '#4f8190', low: '#2c5866', deep: '#143743', accent: '#f5a55c', paper: '#fbf3ea' },
     title: '#173a46', hull: '#b5452f',
-    arrive: 'Glasgow’s tap water comes from here. First round’s on us.',
+    arrive: 'Glasgow’s tap water comes from here. Help yourselves.',
     done: 'The steamship crew passed you a flask of tea.',
     draw: (W) => ({
       sky: sun(W * 0.76, 168, 19, '#fff3da') + cloud(W * 0.06, 176, 0.8, '#fbeee4'),
@@ -253,7 +253,7 @@ export const ART = {
     theme: { skyTop: '#e58f8b', sky: '#fbd9a5', water: '#7d6a9b', low: '#54467a', deep: '#2d2550', accent: '#ffb199', paper: '#fdf3ea' },
     title: '#3a2350', hull: '#2f7f86',
     arrive: 'Scotland’s deepest loch, 310 metres down. Mind your phone.',
-    done: 'Somebody’s brought home a bucket and spade.',
+    done: 'Lunch on the silver sands, and you kept the hamper.',
     draw: (W) => ({
       sky: sun(W * 0.62, 206, 32, '#fff0c4') + `<g fill="#f7b48f" opacity=".75"><rect x="${W * 0.3}" y="184" width="${W * 0.36}" height="4" rx="2"/><rect x="${W * 0.5}" y="172" width="${W * 0.34}" height="3" rx="1.5"/><rect x="${W * 0.06}" y="196" width="${W * 0.28}" height="3" rx="1.5"/></g>`,
       far: poly([[-10, WL], [30, 236], [62, 206], [84, 214], [108, 194], [130, 216], [160, 226], [196, WL]].map(([x, y]) => [x + W * 0.04, y]), '#b27f97') +
@@ -267,8 +267,8 @@ export const ART = {
   tay: {
     theme: { skyTop: '#b7cdb7', sky: '#f4ecc8', water: '#55857a', low: '#305e56', deep: '#173f3b', accent: '#f0bb55', paper: '#faf6e6' },
     title: '#1b423c', hull: '#7c3b4f',
-    arrive: 'Folk lived out on the water here 2,500 years ago.',
-    done: 'The crannog folk wrapped you in a tartan blanket.',
+    arrive: 'People lived out on the water here 2,500 years ago.',
+    done: 'Someone’s thrown you a warm blanket.',
     draw: (W) => ({
       sky: sun(W * 0.2, 176, 15, '#fffbe6') + cloud(W * 0.62, 160, 0.8, '#fbf6df'),
       far: mountain((W + 40) * 0.6, 0.94, BENS.lawers, { body: '#a3b79a', shade: '#8aa184', snow: '#ffffff', snowShade: '#e3ebe0' }),
@@ -312,8 +312,8 @@ export const ART = {
   lomond: {
     theme: { skyTop: '#6fb7dc', sky: '#f3f1cd', water: '#2f86b3', low: '#175f8a', deep: '#0b3c5d', accent: '#ffd83d', paper: '#f7faf0' },
     title: '#0b3c5d', hull: '#d2463a',
-    arrive: 'Bonnie banks, and real wallabies on one of the islands. Honest.',
-    done: 'You’ve picked up a fiddle for the low road.',
+    arrive: 'There are real wallabies on one of the islands. Honest.',
+    done: 'You’ve picked up a fishing rod for the last stretch.',
     draw: (W) => ({
       sky: sun(W * 0.16, 178, 17, '#fff7c4') + cloud(W * 0.68, 172, 0.85, '#ffffff') + gulls(W * 0.3, 164, '#41718c'),
       far: mountain((W + 40) * 0.5, 0.92, BENS.lomond, { body: '#8facc0', shade: '#7393ab', snow: '#ffffff' }),
@@ -328,7 +328,7 @@ export const ART = {
     theme: { skyTop: '#f0a050', sky: '#fde7ac', water: '#6f7a86', low: '#4b4f63', deep: '#2c2a42', accent: '#ffc06a', paper: '#fdf5e4' },
     title: '#40233a', hull: '#3b6e8f',
     arrive: 'Scotland’s longest loch. One stroke at a time.',
-    done: 'Kilchurn’s bunting is yours now.',
+    done: 'The castle’s given you its bunting.',
     draw: (W) => ({
       sky: sun(W * 0.8, 172, 24, '#fff4cf') + `<g fill="#f7bd6d" opacity=".7"><rect x="${W * 0.5}" y="186" width="${W * 0.32}" height="3.6" rx="1.8"/><rect x="${W * 0.7}" y="198" width="${W * 0.26}" height="3" rx="1.5"/></g>`,
       far: mountain((W + 40) * 0.36, 0.94, BENS.cruachan, { body: '#d08a5c', shade: '#b8714f' }),
@@ -342,7 +342,7 @@ export const ART = {
     theme: { skyTop: '#143247', sky: '#7fb3a4', water: '#22585b', low: '#133d42', deep: '#08262c', accent: '#a8e6a3', paper: '#eef7ee' },
     title: '#f2f7e6', hull: '#a63d57',
     arrive: 'More water than every lake in England and Wales combined. And maybe something else.',
-    done: 'Nessie’s given Teddy her spare tammy.',
+    done: 'There’s a trophy aboard. You’ll have to share it.',
     draw: (W) => ({
       sky: `<circle cx="${W * 0.78}" cy="160" r="40" fill="#f6efc6" opacity=".1"/>` + sun(W * 0.78, 160, 22, '#f8f1cc') + stars(W),
       far: hills(W + 40, [[-0.05, 92], [0.14, 74], [0.34, 44], [0.52, 34], [0.7, 50], [0.88, 84], [1.05, 104]], '#4f8883'),

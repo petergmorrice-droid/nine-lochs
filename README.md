@@ -1,6 +1,6 @@
 # Nine Lochs
 
-Two dads, one wee boat, 240 km. Log your rows, and both of you move the same
+Two rowers, one boat, 240 km. Log your rows, and both of you move the same
 boat along nine Scottish lochs from 1 January to 30 April 2027.
 
 ## Setting it up

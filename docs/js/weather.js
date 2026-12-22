@@ -7,25 +7,23 @@ import { addDays } from './challenge.js';
 const r1 = (n) => Math.round(n * 10) / 10;
 
 export const WEATHER = {
-  bright: 'braw out',
-  dreich: 'pure dreich',
+  bright: 'bright and clear',
+  rain: 'raining',
   showers: 'sun and showers',
   snow: 'snowing',
   mist: 'misty',
-  gale: 'blowing a hoolie',
-  midges: 'midges! Row faster',
+  gale: 'blowing a gale',
   lights: 'northern lights',
 };
 
 // How often each turns up, out of 100. It can snow in April. It's Scotland.
 const ODDS = {
-  winter: { snow: 26, dreich: 20, bright: 20, mist: 13, gale: 12, showers: 9 },
-  spring: { bright: 32, showers: 24, dreich: 17, gale: 12, mist: 11, snow: 4 },
+  winter: { snow: 26, rain: 20, bright: 20, mist: 13, gale: 12, showers: 9 },
+  spring: { bright: 32, showers: 24, rain: 17, gale: 12, mist: 11, snow: 4 },
 };
 
 const SPECIAL = {
   '2027-01-01': 'bright', // launch day
-  '2027-04-21': 'midges', // early, but they've heard you're coming
   '2027-04-30': 'bright',
 };
 
@@ -112,7 +110,7 @@ export function weatherSheets(kind, W, night) {
   const veil = (opacity) => `<rect x="-2" y="-2" width="${W + 4}" height="${WL + 4}" fill="${grey}" opacity="${opacity}"/>`;
   const rain = (count, opacity) => `<path class="rain" d="${falling(W, { count, dx: -30, dy: 130, mark: 'l-3.4,14.600', seed: 'rain' })}" stroke="${night ? '#cfe6ea' : '#ffffff'}" stroke-opacity="${opacity}" stroke-width="1.5" stroke-linecap="round" fill="none"/>`;
   switch (kind) {
-    case 'dreich':
+    case 'rain':
       sheet.back = veil(0.72) + cloudBank(W, 142, bank, 0.75, 'a');
       sheet.middle = `<rect x="-2" y="${WL - 110}" width="${W + 4}" height="${H - WL + 112}" fill="${night ? '#1f3942' : '#8a9aa1'}" opacity=".26"/>`;
       sheet.front = rain(34, 0.62);
@@ -144,12 +142,3 @@ export function weatherSheets(kind, W, night) {
   }
   return sheet;
 }
-
-/** The midges themselves. Drawn inside the boat, because they will not leave it. */
-export function midgeCloud(night) {
-  let dots = '';
-  for (let i = 0; i < 44; i++) dots += `<circle class="midge m${i % 4}" cx="${r1(-46 + chance(`mx${i}`) * 96)}" cy="${r1(-80 + chance(`my${i}`) * 52)}" r="1.1"/>`;
-  return `<g fill="${night ? '#e3ebdc' : '#2b2320'}">${dots}</g>`;
-}
-
-export const isWet = (kind) => ['dreich', 'showers', 'snow'].includes(kind);

@@ -67,7 +67,7 @@ test('gym sessions: two bonuses a week each, a third still counts for the logboo
   assert.match(await text(p, '#gymFields'), /Adds 1 km/, 'Ross has his own two');
 });
 
-test('finishing a loch: a wee party, then the extra carries over', async () => {
+test('finishing a loch: a small party, then the extra carries over', async () => {
   const w = await make({ entries: [row(11_000, '2027-01-04')] });
   const p = await w.phone({ date: '2027-01-06', motion: 'reduce' });
   await p.waitForFunction(() => document.querySelector('#journeyTitle strong')?.textContent === '11');
@@ -129,7 +129,7 @@ test('the weather is the same on both phones, and changes with the day', async (
   const see = async (o) => { const p = await w.phone({ motion: 'reduce', ...o }); await p.waitForFunction(() => document.querySelector('#where').textContent); return text(p, '#where'); };
   assert.equal(await see({ me: 'a', date: '2027-01-02' }), 'Loch 1 of 9, snowing');
   assert.equal(await see({ me: 'b', date: '2027-01-02' }), 'Loch 1 of 9, snowing');
-  assert.equal(await see({ date: '2027-04-21' }), 'Loch 1 of 9, midges! Row faster');
+  assert.equal(await see({ date: '2027-01-01' }), 'Loch 1 of 9, bright and clear');
 });
 
 test('edit, delete and undo', async () => {

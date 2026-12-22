@@ -12,7 +12,7 @@ import { WEATHER, weatherOn } from './weather.js';
 const $ = (id) => document.getElementById(id);
 const POLL_MS = 30_000;
 const PRACTICE_FROM = '2026-12-01';
-const DEFAULT_BOAT = 'The Night Feed';
+const DEFAULT_BOAT = 'Second Wind';
 
 let store;
 let scene;
@@ -156,8 +156,8 @@ function party(index, extra) {
   if (last) scene.wave();
   $('partyTitle').textContent = last ? '240 km. You did it!' : `${loch.name}, rowed!`;
   $('partyLine').textContent = [
-    last ? 'Nine lochs, two dads, one wee boat.' : `${km(loch.metres)} km between the two of you.`,
-    practice ? 'Just for practice, mind.' : ART[loch.id].done,
+    last ? 'Nine lochs, end to end, together.' : `${km(loch.metres)} km between the two of you.`,
+    practice ? 'Good practice. The real thing starts on 1 January.' : ART[loch.id].done,
     !last && extra > 0 ? `${roughKm(extra)} km carries over.` : '',
   ].filter(Boolean).join(' ');
   $('partyNext').textContent = last ? 'See all nine lochs' : `On to ${next.name}`;
@@ -231,23 +231,23 @@ function updateForm() {
 
 function distanceProblem(typed, metres) {
   const number = metres === null ? 0 : metres / 1000;
-  if (number >= 500 && number <= 50_000) return `That’s in km, so ${typed.trim()} would be quite the shift. Did you mean ${km(number)}?`;
+  if (number >= 500 && number <= 50_000) return `That’s in km, so ${typed.trim()} would be a very long row. Did you mean ${km(number)}?`;
   return null;
 }
 
 function cheer(entry, worth, finishing) {
   const who = nameOf(entry.who);
   if (entry.kind === 'gym') {
-    return worth ? `A wee push from the bank, ${who}. 1 km for the boat.` : `In the logbook, ${who}. Good to keep moving.`;
+    return worth ? `Good work, ${who}. 1 km for the boat.` : `In the logbook, ${who}. Good to keep moving.`;
   }
   const d = km(entry.metres);
-  if (finishing) return `${d} km logged. Land ahoy…`;
+  if (finishing) return `${d} km logged. The shore’s in sight.`;
   return pick([
-    `Braw, ${who}. ${d} km for the boat.`,
-    `Nice pull, ${who}. ${d} km further along, the pair of you.`,
-    `Grand effort, ${who}. That’s ${d} km the boat didn’t have this morning.`,
+    `Great row, ${who}. ${d} km for the boat.`,
+    `Nice one, ${who}. You’re both ${d} km further along.`,
+    `Strong work, ${who}. ${d} km closer to the finish.`,
     `${d} km. Every one of them moves the same boat.`,
-    `Pure dead brilliant, ${who}. ${d} km.`,
+    `Brilliant, ${who}. ${d} km in the logbook.`,
   ]);
 }
 
@@ -286,7 +286,7 @@ function renderPace(total) {
     line = 'Have a practice row any time. The boat goes back to zero on 1 January.';
   } else if (p.phase === 'after') {
     title = p.reached ? 'Challenge complete' : `${roughKm(total)} km, rowed together`;
-    line = p.reached ? 'All nine lochs, end to end. Haste ye back.' : 'That’s a lot of loch for two tired dads. You can still add any rows you missed.';
+    line = p.reached ? 'All nine lochs, end to end. Well rowed, both of you.' : 'That’s a lot of water covered. You can still add any rows you missed.';
   } else {
     const { month } = p;
     const by = `by the ${month.days}${month.days === 31 ? 'st' : 'th'}`;
@@ -302,7 +302,7 @@ function renderPace(total) {
       title = `On track for ${month.name}`;
       line = `${roughKm(p.toGo)} km to go ${by}.${weekly}`;
     } else {
-      title = p.gap < -15_000 ? `Some catching up to do in ${month.name}` : `A wee bit behind for ${month.name}`;
+      title = p.gap < -15_000 ? `Some catching up to do in ${month.name}` : `Just behind for ${month.name}`;
       line = `${roughKm(-p.gap)} km would get you level. ${roughKm(p.toGo)} km to go ${by}.${weekly}`;
     }
     const [fill, mark] = $('paceBar').children;
@@ -323,7 +323,7 @@ function renderJourney({ total, list, lochDoneOn }, seen) {
   const done = lochDoneOn.length;
   $('journeyTitle').replaceChildren(make('strong', { textContent: roughKm(total) }), ` of ${km(TOTAL_METRES)} km`);
   $('journeyLine').textContent = list.length === 0
-    ? 'Nine lochs ahead of you, and the kettle’s on.'
+    ? 'Nine lochs ahead of you. The first row gets things moving.'
     : `${WORDS[done]} ${done === 1 ? 'loch' : 'lochs'} down${done < 9 ? `, ${WORDS[9 - done].toLowerCase()} to go` : ''}. ${plural(list.length, 'session')} between the two of you.`;
   $('spotLine').textContent = phaseOn(today) === 'before'
     ? `${FINDS.length} surprises are waiting out there from 1 January.`
@@ -391,7 +391,7 @@ function renderActivity({ list, worth }, seen, offline) {
   const visible = showAll ? newest : newest.slice(0, 6);
   $('moreButton').hidden = showAll || newest.length <= visible.length;
   if (!newest.length) {
-    $('activity').replaceChildren(make('p', { className: 'quiet', textContent: 'Nothing yet. First one in gets the good seat.' }));
+    $('activity').replaceChildren(make('p', { className: 'quiet', textContent: 'Nothing yet. Your first session will show up here.' }));
     return;
   }
   const foundBy = new Map();
@@ -483,7 +483,7 @@ function changed(problem) {
     const who = nameOf(other(me));
     const metres = theirs.reduce((s, e) => s + sums.worth.get(e.id), 0);
     toast(theirs.length === 1
-      ? (theirs[0].kind === 'row' ? `${who} rowed ${km(metres)} km. Off you both go.` : `${who} was at the gym. ${metres ? '1 km for the boat.' : 'Good on them.'}`)
+      ? (theirs[0].kind === 'row' ? `${who} rowed ${km(metres)} km for the boat.` : `${who} was at the gym. ${metres ? '1 km for the boat.' : 'It’s in the logbook.'}`)
       : `${who}’s been busy: ${plural(theirs.length, 'session')}, ${km(metres)} km for the boat.`);
     shown.ids = sums.list.map((e) => e.id);
     memory.set('lochs.shown', shown);
@@ -546,14 +546,14 @@ function openCrew({ first = false, inviteOnly = false } = {}) {
 
 function labelMe() {
   const spans = $('meField').querySelectorAll('span');
-  spans[0].textContent = $('nameA').value.trim() || 'First dad';
-  spans[1].textContent = $('nameB').value.trim() || 'Second dad';
+  spans[0].textContent = $('nameA').value.trim() || 'First rower';
+  spans[1].textContent = $('nameB').value.trim() || 'Second rower';
 }
 
 async function submitCrew(event) {
   event.preventDefault();
   const crew = { a: $('nameA').value.trim(), b: $('nameB').value.trim(), boat: $('boatName').value.trim() };
-  if (!crew.a || !crew.b) return hint('crewHint', 'Pop both names in.');
+  if (!crew.a || !crew.b) return hint('crewHint', 'Add both names first.');
   if (crew.a.toLowerCase() === crew.b.toLowerCase()) return hint('crewHint', 'Same name twice? Add an initial so you can tell who’s who.');
   const first = $('crewDialog').classList.contains('first');
   me = $('crewForm').elements.me.value;
@@ -573,7 +573,7 @@ async function submitCrew(event) {
 
 async function shareInvite() {
   const url = inviteLink(store.access);
-  const text = 'Fancy rowing nine lochs with me? Open this and climb aboard.';
+  const text = 'Join me for Nine Lochs: 240 km of rowing between us, January to April. Open this link to get started.';
   try {
     if (navigator.share) { await navigator.share({ title: 'Nine Lochs', text, url }); return; }
     await navigator.clipboard.writeText(url);
